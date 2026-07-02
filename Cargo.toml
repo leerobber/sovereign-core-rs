@@ -1,0 +1,18 @@
+[package]
+name = "sovereign-core-rs"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sovereign_core_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+wasmtime = "27"
+serde = { version = "1", features = ["derive"] }
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
